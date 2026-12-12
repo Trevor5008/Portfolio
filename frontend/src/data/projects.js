@@ -197,7 +197,9 @@ export const projects = [
     role: "Solo Author",
     timeline: "",
     stack: ["React", "TypeScript", "Flask", "SymPy", "Pytest", "Vitest"],
-    thumbnail: "",
+    thumbnail: "/projects/rsa-learning-lab/preview.gif",
+    thumbnailWidth: 1280,
+    thumbnailHeight: 720,
     links: {
       demo: "https://rsa-cipher-demo.onrender.com",
       repo: "https://github.com/Trevor5008/rsa-cipher-demo",
@@ -264,7 +266,7 @@ export const projects = [
       outcome:
         "Live at rsa-cipher-demo.onrender.com with 83 backend and 66 frontend tests passing, plus documented mobile and keyboard-only walkthroughs.",
       limitations:
-        "Implements unpadded textbook RSA strictly for education, so it isn't for real secrets. Inputs are capped at 1,000 characters and 4096 bits, screenshots and CI are still to come, and free-tier hosting can take about 30 seconds to wake.",
+        "Implements unpadded textbook RSA strictly for education, so it isn't for real secrets. Inputs are capped at 1,000 characters and 4096 bits, repository CI is still to come, and free-tier hosting can take about 30 seconds to wake.",
     },
   },
   {
