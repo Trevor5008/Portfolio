@@ -34,5 +34,9 @@
     "tailwindcss": "^4.3.5",
     "vite": "^6.4.6",
     "vitest": "^5.1.1"
+  },
+  "allowScripts": {
+    "@swc/core@1.11.29": true,
+    "esbuild@0.25.4": true
   }
 }
