@@ -234,6 +234,16 @@ describe("Portfolio structure and accessibility", () => {
         name: `${rsaProject.title} GitHub repository`,
       }),
     ).toHaveAttribute("href", rsaProject.links.repo);
+
+    const previewImg = screen.getByRole("img", {
+      name: "RSA Learning Lab preview",
+    });
+    expect(previewImg).toHaveAttribute(
+      "src",
+      "/projects/rsa-learning-lab/preview.gif",
+    );
+    expect(previewImg).toHaveAttribute("width", "1280");
+    expect(previewImg).toHaveAttribute("height", "720");
   });
 
   it("renders the full Palander case study with intrinsic screenshot dimensions, repository evidence links, truthful availability, and no Live Demo link", () => {

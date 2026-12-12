@@ -15,10 +15,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Synthetic CaseStudy fixture tests covering empty optional sections, Availability, Architecture, Evidence links, and separated limitation vs deferred lists
 - Optional `highlights` case-study field rendered as an at-a-glance list under the TL;DR
 - Word-budget tests (`caseStudyBudgets.test.js`) that cap each case-study section and keep the total at or under 600 words
+- 16:9 RSA Learning Lab storefront preview GIF at `frontend/public/projects/rsa-learning-lab/preview.gif` (`1280×720`, under 500 KB)
 
 ### Changed
 
 - Rewrote the Palander and RSA Learning Lab case studies for a two-minute read (Palander from about 1,430 words to under 600), keeping every material claim and cutting Palander's evidence links from 10 to 6
+- Updated `ProjectCard` preview framing from 16:10 to 16:9
 
 ## [0.3.1] - 2026-11-22
 

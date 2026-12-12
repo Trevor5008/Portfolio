@@ -27,7 +27,7 @@ const ProjectCard = ({ project }) => {
       className={`group relative flex flex-col overflow-hidden rounded-xl border ${palette.border} ${palette.cardHoverBorder} ${palette.surface} transition-all duration-150 hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none`}
     >
       <div
-        className={`aspect-[16/10] w-full overflow-hidden border-b ${palette.border} ${palette.bgColor}`}
+        className={`aspect-[16/9] w-full overflow-hidden border-b ${palette.border} ${palette.bgColor}`}
       >
         {project.thumbnail ? (
           <img
