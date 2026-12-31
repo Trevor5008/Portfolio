@@ -35,7 +35,9 @@ export const projects = [
       "TypeScript",
       "Docker",
     ],
-    thumbnail: "/projects/palander/hero.png",
+    thumbnail: "/projects/palander/walkthrough.gif",
+    thumbnailWidth: 1280,
+    thumbnailHeight: 720,
     links: {
       demo: "",
       repo: "https://github.com/Trevor5008/Palander",
@@ -43,23 +45,23 @@ export const projects = [
     caseStudy: {
       tldr: "Execution planner that ties daily tasks and recurring events to long-term objectives, built on FastAPI, PostgreSQL, and React.",
       highlights: [
-        "83 backend tests · 3-job CI",
-        "Scoped edits for recurring items",
-        "One-command synthetic demo",
+        "185 backend · 63 frontend tests · 3-job CI",
+        "Pal AI co-pilot with diff-manifest staging",
+        "Scoped recurring edits & mobile PWA",
       ],
       availabilityNote:
         "Palander currently runs locally via Docker Compose with a one-command synthetic demo. There is no public hosted demo, and no GitHub Release or GHCR container tag has been published yet.",
       problem:
-        "Solo operators juggling engineering, coursework, and portfolio work end up with tasks scattered across calendars, to-do lists, and note vaults. Daily work loses its link to bigger goals, and recurring commitments break when one instance needs to move or be skipped.",
+        "Solo operators juggling engineering and coursework end up with tasks scattered across calendars, to-do lists, and notes, breaking links to bigger goals and recurring commitments.",
       contribution: [
-        "Sole product and engineering owner: scoped the product, designed the PostgreSQL schema, and built the FastAPI backend and React views.",
-        "Implemented objective link validation, the Daily workspace endpoint, scoped recurring edits, and paste/PDF schedule import.",
-        "Set up verification: 83 backend tests, 3 frontend workflow tests, a 3-job CI pipeline, and a dependency audit.",
+        "Sole product and engineering owner: scoped the product, designed the PostgreSQL schema, and built the FastAPI backend and React PWA.",
+        "Built Pal AI co-pilot with ScheduleDiffBatch preview/commit, pgvector syllabus retrieval, scoped recurrence, and paste/PDF schedule import.",
+        "Set up verification: 185 backend tests (with offline golden eval), 63 frontend tests, 3-job CI, and dependency audits.",
       ],
       solution:
-        "Users group work by domain and objective, then run the day from a Daily view that pairs the calendar timeline with Today, Overdue, and Completed tasks. Planning reviews progress by objective, and recurring class or meeting schedules can be imported from pasted text or a PDF. Long-form notes stay in tools like Obsidian.",
+        "Users organize work by domain and objective, run the day from a dark-first Daily timeline and execution pane, review objectives with Pal in Planning, and import recurring schedules from text or PDF.",
       architecture:
-        "A React and TypeScript frontend calls a FastAPI backend over JWT authentication, with SQLAlchemy and Alembic managing PostgreSQL 16. Every task and event belongs to a domain and can link to several of its objectives, enforced on every write.\n\nRecurring items store one RRULE per series. Per-date changes live in occurrence tables, and each edit names its scope: this occurrence, this and future, or the whole series.",
+        "A React 19 PWA calls FastAPI over HttpOnly cookie auth, backed by PostgreSQL 16 (with pgvector) and Alembic. Pal's agent pipeline pairs a deterministic context assembler with ScheduleDiffBatch preview/commit so AI proposals never write silently.\n\nRecurring items store one RRULE per series with per-date occurrence overrides.",
       stackNotes: [
         {
           tech: "FastAPI, SQLAlchemy & Alembic",
@@ -109,35 +111,75 @@ export const projects = [
       evidence: [
         {
           src: "/projects/palander/hero.png",
-          alt: "Palander Daily workspace on October 28, 2026 showing a 9 AM Deep work block on the Wednesday timeline beside Domain Coverage, Objective Activity, Today tasks, and paginated Overdue tasks.",
+          alt: "Palander dark-first Daily workspace on December 16, 2026 showing Sleep, Deep work block, and Team sync on the timeline beside Time blocks, Today, Overdue, and Completed tasks.",
           caption:
-            "Daily view: calendar timeline beside Today, Overdue, and objective rollups.",
-          width: 1356,
-          height: 826,
+            "Daily view: dark-first timeline beside Today, Overdue, and Time blocks.",
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: "/projects/palander/walkthrough.gif",
+          alt: "Animated walkthrough of Palander showing Daily view, Planning, Pal co-pilot, Diff Manifest, recurrence modal, schedule import, and mobile monthly dot-grid.",
+          caption:
+            "Walkthrough: Daily, Planning, Pal, diff manifest, recurrence, import, and mobile.",
+          width: 1280,
+          height: 720,
         },
         {
           src: "/projects/palander/planning.png",
-          alt: "Palander Planning view displaying Objectives, Weekly review, and Progress tabs, a New objective form, and domain cards including an active Portfolio case study objective under Career.",
+          alt: "Palander Planning view displaying the Live Objectives Board grouped by domain alongside the Pal co-pilot panel.",
           caption:
-            "Planning view: active objectives grouped by domain, with weekly review.",
-          width: 1356,
-          height: 826,
+            "Planning view: active objectives by domain alongside the Pal workspace.",
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: "/projects/palander/pal-planning.png",
+          alt: "Palander Planning view focused on the Pal co-pilot chat composer with syllabus PDF attachment and paste controls.",
+          caption:
+            "Pal co-pilot: chat composer with syllabus PDF/paste attachment.",
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: "/projects/palander/diff-manifest.png",
+          alt: "Palander Diff Manifest drawer expanded in Planning showing a staged CREATE task proposal with Preview, Apply, and Dismiss actions.",
+          caption:
+            "Diff manifest: staged proposals require Preview and Apply before DB writes.",
+          width: 1440,
+          height: 900,
         },
         {
           src: "/projects/palander/recurrence.png",
-          alt: "Palander Recurring task modal for Practice drills linked to Career and Portfolio case study with Daily frequency, Repeat until 12/05/2026, Keep overdue policy, and This occurrence vs This and future scope options.",
+          alt: "Palander event and recurrence modal displaying domain selection, schedule timing, and recurrence frequency controls.",
           caption:
-            "Recurring task setup: frequency, overdue policy, and edit scope.",
-          width: 1356,
-          height: 826,
+            "Recurring modal: frequency, overdue policy, and occurrence vs series scope.",
+          width: 1440,
+          height: 900,
         },
         {
           src: "/projects/palander/schedule-import.png",
-          alt: "Palander Import schedule modal on the Paste text tab showing synthetic Chemistry Lab and Team Sync rows with term start and end dates, America/New_York timezone, and Extract candidates button.",
+          alt: "Palander Import schedule modal on the Paste text tab showing synthetic Chemistry Lab and Team Sync rows ready to extract.",
           caption:
             "Schedule import: pasted text becomes recurring calendar entries to review.",
-          width: 1356,
-          height: 826,
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: "/projects/palander/mobile-daily.png",
+          alt: "Palander mobile PWA Daily view showing Schedule, Tasks, and Pal tabs above the timeline on a phone viewport.",
+          caption:
+            "Mobile Daily: Schedule, Tasks, and Pal tabs in PWA layout.",
+          width: 1170,
+          height: 1992,
+        },
+        {
+          src: "/projects/palander/mobile-month.png",
+          alt: "Palander mobile PWA Monthly view showing the dot-grid calendar and selected-day event list.",
+          caption:
+            "Mobile Monthly: dot-grid calendar and selected-day agenda.",
+          width: 1170,
+          height: 1992,
         },
       ],
       evidenceLinks: [
@@ -173,17 +215,17 @@ export const projects = [
         },
       ],
       outcome:
-        "Version 0.13.0 delivers the full daily execution, planning, recurrence, and schedule-import workflow, with 83 backend and 3 frontend tests passing in CI.",
+        "Ships daily execution, planning, recurrence, schedule import, Pal diff staging, and mobile PWA—verified by 185 backend and 63 frontend tests in CI.",
       limitations: "",
       limitationItems: [
         "No hosted demo, tagged release, or published container image yet.",
         "PDF import reads text-based PDFs only, and reminders aren't shown in the UI.",
-        "Frontend tests are narrow; broader UI checks rely on the seeded walkthrough.",
+        "Broad UI regression still relies on seeded demo capture alongside unit tests.",
       ],
       deferredItems: [
-        "Sprint 2 (draft, not committed): simpler Daily and Overdue lists and safe bulk overdue cleanup.",
-        "First tagged release and container publish (deferred backlog item).",
-        "Not scheduled: an AI planning assistant and dark mode.",
+        "Sprint 2 (draft, not committed): simpler Daily and Overdue lists and bulk overdue cleanup.",
+        "First tagged release and GHCR container publish (deferred backlog item).",
+        "Social OAuth/MFA and user preferences/settings page (backlog).",
       ],
     },
   },

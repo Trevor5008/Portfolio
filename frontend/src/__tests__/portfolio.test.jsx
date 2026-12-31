@@ -258,8 +258,8 @@ describe("Portfolio structure and accessibility", () => {
       </MemoryRouter>,
     );
     const cardImg = screen.getByRole("img", { name: "Palander preview" });
-    expect(cardImg).toHaveAttribute("width", "1356");
-    expect(cardImg).toHaveAttribute("height", "826");
+    expect(cardImg).toHaveAttribute("width", "1280");
+    expect(cardImg).toHaveAttribute("height", "720");
     expect(
       screen.queryByRole("link", { name: /live demo/i }),
     ).toBeNull();
@@ -322,18 +322,18 @@ describe("Portfolio structure and accessibility", () => {
       /no GitHub Release or GHCR container tag has been published/i,
     );
 
-    // Every Palander evidence image (hero + 3 gallery screenshots, no duplicate asset) has descriptive alt text and intrinsic dimensions
+    // Every Palander evidence image (hero + gallery screenshots + walkthrough GIF, no duplicate asset) has descriptive alt text and intrinsic dimensions
     const article = screen.getByRole("article");
     const evidenceImages = within(article).getAllByRole("img");
-    expect(evidenceImages).toHaveLength(4);
+    expect(evidenceImages).toHaveLength(9);
     const uniqueSrcs = new Set(
       evidenceImages.map((img) => img.getAttribute("src")),
     );
-    expect(uniqueSrcs.size).toBe(4);
+    expect(uniqueSrcs.size).toBe(9);
     evidenceImages.forEach((img) => {
       expect(img.getAttribute("alt")?.trim().length).toBeGreaterThan(30);
-      expect(img).toHaveAttribute("width", "1356");
-      expect(img).toHaveAttribute("height", "826");
+      expect(Number(img.getAttribute("width"))).toBeGreaterThan(0);
+      expect(Number(img.getAttribute("height"))).toBeGreaterThan(0);
     });
 
     // Public repository evidence links have accessible labels and open safely
